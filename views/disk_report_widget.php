@@ -51,7 +51,7 @@ $(document).on('appUpdate', function(e, lang) {
 		// encodeURIComponent
 
 		// Show no clients span
-		$('#disk-nodata').removeClass('hide');
+		$('#disk-nodata').show();
 
 		$.each(data.stats, function(prop, val){
 			if(val > 0) {
@@ -59,9 +59,9 @@ $(document).on('appUpdate', function(e, lang) {
 				$('#disk-' + prop + '>span.disk-count').text(val);
 
 				// Hide no clients span
-				$('#disk-nodata').addClass('hide');
+				$('#disk-nodata').hide();
 			} else {
-				$('#disk-' + prop).addClass('hide');
+				$('#disk-' + prop).hide();
 			}
 		});
 	});
