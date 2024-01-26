@@ -201,8 +201,11 @@ def DiskReport():
 
                 if diskInfo.get('CoreStorageLVGUUID', 0):
                     # Update SMART status from Physical Volume
-                    pv = coreStorageDict[diskInfo['CoreStorageLVGUUID']]
-                    diskInfo.update({'SMARTStatus': pv['SMARTStatus']})
+                    try:
+                        pv = coreStorageDict[diskInfo['CoreStorageLVGUUID']]
+                        diskInfo.update({'SMARTStatus': pv['SMARTStatus']})
+                    except:
+                        diskInfo.update({'SMARTStatus': diskInfo['SMARTStatus']})
 
                 if searchCS:
                     csInfo = _DictFromDiskutilCsInfo(disk['DeviceIdentifier'])
