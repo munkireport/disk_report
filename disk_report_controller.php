@@ -103,8 +103,9 @@ class Disk_report_controller extends Module_controller
         $level2 = $thresholds['warning'] . '000000000';
         $level2_minus_one = $level2 - 1;
 
+        // Fix the overlapping counts by using non-overlapping ranges
         $out['stats'] = Disk_report_model::selectRaw("COUNT(CASE WHEN freespace > $level2_minus_one THEN 1 END) AS success")
-                            ->selectRaw("COUNT(CASE WHEN freespace < $level2 THEN 1 END) AS warning")
+                            ->selectRaw("COUNT(CASE WHEN freespace >= $level1 AND freespace <= $level2_minus_one THEN 1 END) AS warning")
                             ->selectRaw("COUNT(CASE WHEN freespace < $level1 THEN 1 END) AS danger")
                             ->where("mountpoint", "/")
                             ->filter()
@@ -125,6 +126,24 @@ class Disk_report_controller extends Module_controller
             Disk_report_model::selectRaw("COUNT(CASE WHEN smartstatus='Failing' THEN 1 END) AS failing")
                 ->selectRaw("COUNT(CASE WHEN smartstatus='Verified' THEN 1 END) AS verified")
                 ->selectRaw("COUNT(CASE WHEN smartstatus='Not Supported' THEN 1 END) AS unsupported")
+                ->filter()
+                ->first()
+                ->toLabelCount()
+        );
+    }
+    
+    /**
+     * Get encryption statistics
+     *
+     * @return void
+     * @author
+     **/
+    public function get_encryption_stats()
+    {
+        jsonView(
+            Disk_report_model::selectRaw("COUNT(CASE WHEN encrypted=1 THEN 1 END) AS encrypted")
+                ->selectRaw("COUNT(CASE WHEN encrypted=0 THEN 1 END) AS not_encrypted")
+                ->selectRaw("COUNT(CASE WHEN encrypted=-1 THEN 1 END) AS unknown")
                 ->filter()
                 ->first()
                 ->toLabelCount()
