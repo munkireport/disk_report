@@ -4,6 +4,7 @@ api_url: /module/disk_report/get_volume_type
 i18n_title: disk_report.filesystem_type
 listing_link: /show/listing/disk_report/disk
 icon: fa-hdd-o
+i18n_tooltip: "Filesystem: HFS (legacy), APFS (recommended), or Boot Camp (Windows)."
 buttons:
     - { label: hfs, i18n_label: disk_report.hfs, search_component: hfs, hide_when_zero: true }
     - { label: apfs, i18n_label: disk_report.apfs, search_component: apfs, hide_when_zero: true }

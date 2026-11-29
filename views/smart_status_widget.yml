@@ -2,6 +2,7 @@ type: button
 widget_id: smart-status-widget
 api_url: /module/disk_report/get_smart_stats
 i18n_title: disk_report.smartstatus
+i18n_tooltip: "Red: SMART failing. Green: verified. Blue: unsupported."
 listing_link: /show/listing/disk_report/disk
 icon: fa-exclamation-circle
 buttons:

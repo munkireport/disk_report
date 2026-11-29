@@ -10,6 +10,8 @@ class Disk_report_model extends Eloquent
       'serial_number',
       'totalsize',
       'freespace',
+      'freespace_important',
+      'purgeable',
       'percentage',
       'smartstatus',
       'volumetype',

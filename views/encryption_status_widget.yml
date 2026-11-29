@@ -1,0 +1,11 @@
+type: button
+widget_id: encryption-status-widget
+api_url: /module/disk_report/get_encryption_stats
+i18n_title: disk_report.encryption_status
+i18n_tooltip: "Green: encrypted. Red: not. Blue: unknown."
+listing_link: /show/listing/disk_report/disk
+icon: fa-key
+buttons:
+    - { label: not_encrypted, class: btn-danger, i18n_label: disk_report.not_encrypted, search_component: not encrypted, hide_when_zero: true }
+    - { label: encrypted, class: btn-success, i18n_label: disk_report.encrypted, search_component: encrypted, hide_when_zero: true }
+    - { label: unknown, class: btn-info, i18n_label: unknown, search_component: unknown encryption, hide_when_zero: true }
