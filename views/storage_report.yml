@@ -5,3 +5,4 @@ row1:
 row2:
     smart_status:
     filesystem_type:
+    encryption_status:
