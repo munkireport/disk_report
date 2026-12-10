@@ -1,4 +1,4 @@
-i18n_title: disk_report.storage
+i18n_title: disk_report.report
 js_link: module/disk_report/js/format_storage
 not_null_column: totalsize
 table:

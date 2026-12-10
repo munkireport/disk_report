@@ -35,5 +35,9 @@
     "used": "Used",
     "used_disk_space": "Used Disk Space",
     "volume_type": "Volume Type",
-    "report": "Storage Report"
+    "report": "Storage Report",
+    "tooltip_filesystem_type": "Filesystem: HFS (legacy), APFS (recommended), or Boot Camp (Windows).",
+    "tooltip_disk_type": "Storage type: SSD, Fusion (hybrid), HDD, or RAID.",
+    "tooltip_encryption_status": "Green: encrypted. Red: not. Blue: unknown.",
+    "tooltip_smart_status": "Red: SMART failing. Green: verified. Blue: unsupported."
 }

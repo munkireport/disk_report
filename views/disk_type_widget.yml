@@ -4,7 +4,7 @@ api_url: /module/disk_report/get_disk_type
 i18n_title: disk_report.type
 listing_link: /show/listing/disk_report/disk
 icon: fa-hdd-o
-i18n_tooltip: "Storage type: SSD, Fusion (hybrid), HDD, or RAID."
+i18n_tooltip: disk_report.tooltip_disk_type
 buttons:
     - { label: ssd, i18n_label: disk_report.ssd, class: btn-success, search_component: ssd, hide_when_zero: true }
     - { label: fusion, i18n_label: disk_report.fusion, search_component: fusion, hide_when_zero: true }
