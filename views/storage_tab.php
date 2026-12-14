@@ -1,6 +1,6 @@
 <div id="storage-tab"></div>
 
-<h2><i class="fa fa-hdd-o"></i> <span data-i18n="disk_report.storage"></span></h2>
+<h2 data-i18n="disk_report.storage"></h2>
 
 <div id="storage-plot"></div>
 
@@ -382,39 +382,22 @@ $(document).on('appReady', function(e, lang) {
     d3.json(url, function(err, data){
         if (err || !data || data.length === 0) {
             // Network/parse error → ?; empty data → --.
-            $('#storage-cnt')
-                .removeClass('alert-success alert-warning alert-danger alert-info');
-            if (err) {
-                $('#storage-cnt').text('?').addClass('alert-warning').css('display', '');
-            } else {
-                $('#storage-cnt').text('--').addClass('alert-info').css('display', '');
-            }
+            $('#storage-cnt').text(err ? '?' : '--').css('display', '');
             return;
         }
 
-        // Root volume used % — match bar (ImportantUsage) when available
+        // Root volume free size for badge (no alert classes — tip keeps those rare)
         var rootVolume = data.find(function(vol) { return vol.mountpoint === '/'; });
         if (rootVolume) {
             var parts = storageUsageParts(
                 rootVolume.totalsize, rootVolume.freespace,
                 rootVolume.purgeable, rootVolume.freespace_important);
-            var usedPct = parts.total
-                ? Math.round(parts.used / parts.total * 100)
-                : rootVolume.percentage;
-            var storageClass = usedPct >= 95 ? 'alert-danger' : (usedPct >= 85 ? 'alert-warning' : 'alert-info');
-            // Show free size (e.g. "238 GB"); color from used %.
             var freeLabel = (typeof fileSize === 'function')
                 ? fileSize(parts.free, 0)
                 : (Math.round(parts.free / 1e9) + ' GB');
-            $('#storage-cnt').text(freeLabel || '--')
-                .removeClass('alert-success alert-warning alert-danger alert-info')
-                .addClass(storageClass)
-                .css('display', '');
+            $('#storage-cnt').text(freeLabel || '--').css('display', '');
         } else {
-            $('#storage-cnt').text('--')
-                .removeClass('alert-success alert-warning alert-danger alert-info')
-                .addClass('alert-info')
-                .css('display', '');
+            $('#storage-cnt').text('--').css('display', '');
         }
 
         drawStoragePlots(serialNumber, 'storage-plot');

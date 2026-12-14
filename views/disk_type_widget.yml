@@ -6,7 +6,7 @@ listing_link: /show/listing/disk_report/disk
 icon: fa-hdd-o
 i18n_tooltip: disk_report.tooltip_disk_type
 buttons:
-    - { label: ssd, i18n_label: disk_report.ssd, class: btn-success, search_component: ssd, hide_when_zero: true }
+    - { label: ssd, i18n_label: disk_report.ssd, search_component: ssd, hide_when_zero: true }
     - { label: fusion, i18n_label: disk_report.fusion, search_component: fusion, hide_when_zero: true }
     - { label: hdd, i18n_label: disk_report.hdd, search_component: hdd, hide_when_zero: true }
     - { label: raid, i18n_label: disk_report.raid, search_component: raid, hide_when_zero: true }
