@@ -23,7 +23,7 @@ var encryptionStatus = function(colNumber, row){
     } else if (encryptionstatus === '0') {
         col.html('<span class="label label-danger">'+i18n.t('disk_report.not_encrypted')+'</span>');
     } else if (encryptionstatus === '-1') {
-        col.html('<span class="label label-default">'+i18n.t('unknown')+'</span>');
+        col.text(i18n.t('unknown'));
     } else {
         col.text('');
     }

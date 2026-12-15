@@ -127,7 +127,7 @@ var drawStoragePlots = function(serialNumber, divid, filters) {
     var url = appUrl + '/module/disk_report/get_data/' + serialNumber;
     d3.json(url, function(err, data){
         if (!data || data.length === 0) {
-            $('#' + divid).append('<div class="alert alert-info">' + i18n.t('no_data') + '</div>');
+            $('#' + divid).append($('<div/>').text(i18n.t('no_data')));
             return;
         }
 
@@ -169,7 +169,7 @@ var drawStoragePlots = function(serialNumber, divid, filters) {
                 '<span class="label label-success">' + escapeHtml(i18n.t('disk_report.encrypted')) + '</span>' :
                 '<span class="label label-danger">' + escapeHtml(i18n.t('disk_report.not_encrypted')) + '</span>';
             if (obj.encrypted == -1) {
-                encrypted = '<span class="label label-default">' + escapeHtml(i18n.t('unknown')) + '</span>';
+                encrypted = escapeHtml(i18n.t('unknown'));
             }
 
             // Format smart status with appropriate label
@@ -179,7 +179,7 @@ var drawStoragePlots = function(serialNumber, divid, filters) {
             } else if (obj.smartstatus === 'Failing') {
                 smartStatusLabel = '<span class="label label-danger">Failing</span>';
             } else {
-                smartStatusLabel = '<span class="label label-default">' + escapeHtml(obj.smartstatus) + '</span>';
+                smartStatusLabel = escapeHtml(obj.smartstatus || i18n.t('unknown'));
             }
 
             var parts = storageUsageParts(
