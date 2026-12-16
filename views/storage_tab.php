@@ -381,8 +381,12 @@ $(document).on('appReady', function(e, lang) {
     var url = appUrl + '/module/disk_report/get_data/' + serialNumber;
     d3.json(url, function(err, data){
         if (err || !data || data.length === 0) {
-            // Network/parse error → ?; empty data → --.
-            $('#storage-cnt').text(err ? '?' : '--').css('display', '');
+            // Network/parse error → ?; no free-space sizing → blank badge.
+            if (err) {
+                $('#storage-cnt').text('?').css('display', '');
+            } else {
+                $('#storage-cnt').empty().hide();
+            }
             return;
         }
 
@@ -395,9 +399,13 @@ $(document).on('appReady', function(e, lang) {
             var freeLabel = (typeof fileSize === 'function')
                 ? fileSize(parts.free, 0)
                 : (Math.round(parts.free / 1e9) + ' GB');
-            $('#storage-cnt').text(freeLabel || '--').css('display', '');
+            if (freeLabel) {
+                $('#storage-cnt').text(freeLabel).css('display', '');
+            } else {
+                $('#storage-cnt').empty().hide();
+            }
         } else {
-            $('#storage-cnt').text('--').css('display', '');
+            $('#storage-cnt').empty().hide();
         }
 
         drawStoragePlots(serialNumber, 'storage-plot');
