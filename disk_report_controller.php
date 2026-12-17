@@ -103,8 +103,9 @@ class Disk_report_controller extends Module_controller
         $level2 = $thresholds['warning'] . '000000000';
         $level2_minus_one = $level2 - 1;
 
+        // Fix the overlapping counts by using non-overlapping ranges
         $out['stats'] = Disk_report_model::selectRaw("COUNT(CASE WHEN freespace > $level2_minus_one THEN 1 END) AS success")
-                            ->selectRaw("COUNT(CASE WHEN freespace < $level2 THEN 1 END) AS warning")
+                            ->selectRaw("COUNT(CASE WHEN freespace >= $level1 AND freespace <= $level2_minus_one THEN 1 END) AS warning")
                             ->selectRaw("COUNT(CASE WHEN freespace < $level1 THEN 1 END) AS danger")
                             ->where("mountpoint", "/")
                             ->filter()

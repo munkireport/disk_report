@@ -7,8 +7,10 @@ Provides information on all mounted HFS volumes by running
 The table provides the following information per client:
 
 * totalsize (int) Size in Bytes
-* freespace (int) Size in Bytes
-* percentage (int) percentage 0-100
+* freespace (int) Immediate free space in Bytes (`APFSContainerFree` / AvailableCapacity)
+* freespace_important (int) Finder-style available Bytes (`NSURLVolumeAvailableCapacityForImportantUsage`)
+* purgeable (int) Reclaimable Bytes (`freespace_important − freespace`)
+* percentage (int) percentage 0-100 (based on immediate freespace)
 * smartstatus (string) Verified, Unsupported or Failing
 * volumetype (string) HFS+, APFS, BOOTCAMP
 * media_type (string) SSD, FUSION, RAID or HDD
@@ -23,6 +25,7 @@ Remarks
 ---
 
 * Sizes are rounded to .5 GB steps to prevent uploading the diskreport every time the size changes with a minimal amount.
+* `freespace` is immediate free; Finder’s “free” matches `freespace_important` (includes purgeable).
 * USB FLASH drives are reported as HDD - this should be fixed
 
 Configuration
@@ -45,7 +48,9 @@ DISK_REPORT_THRESHOLD_WARNING=10
 Table Schema
 ---
 * totalsize - Big Integer - Total size of disk in bytes
-* freespace - Big Integer - Free space on disk in bytes
+* freespace - Big Integer - Immediate free space on disk in bytes
+* freespace_important - Big Integer - Finder-style available (ImportantUsage) in bytes
+* purgeable - Big Integer - Purgeable / reclaimable space in bytes
 * percentage - Big Integer - Percentage of disk used
 * smartstatus - VARCHAR(255) - SMART status
 * volumetype - VARCHAR(255) - Volume filesystem (HFS+, APFS, BootCamp)
@@ -55,4 +60,3 @@ Table Schema
 * mountpoint - VARCHAR(255) - Mount point of volume
 * volumename - VARCHAR(255) - Volume name
 * encrypted - Integer - Boolean of if volume is encrypted
-

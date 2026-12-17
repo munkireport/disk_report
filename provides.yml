@@ -1,7 +1,7 @@
 detail_widgets:
     storage_detail: { view: storage_detail_widget }
 client_tabs:
-    storage-tab: { view: storage_tab, i18n: disk_report.storage }
+    storage-tab: { view: storage_tab, i18n: disk_report.storage, badge: storage-cnt }
 listings:
     disk: { view: disk_listing, i18n: disk_report.storage }
 widgets:

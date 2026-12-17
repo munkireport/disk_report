@@ -37,10 +37,15 @@ class Disk_report_processor extends Processor
             
             $disk = array_change_key_case($disk, CASE_LOWER);
 
-            // Calculate percentage
+            // Calculate percentage from immediate free (unchanged vs historical alerts)
             if (isset($disk['totalsize']) && isset($disk['freespace'])) {
                 $disk['percentage'] = round(($disk['totalsize'] - $disk['freespace']) /
                     max($disk['totalsize'], 1) * 100);
+            }
+
+            // Backfill purgeable when client sent ImportantUsage but not the delta
+            if (isset($disk['freespace_important'], $disk['freespace']) && ! isset($disk['purgeable'])) {
+                $disk['purgeable'] = max(0, (int) $disk['freespace_important'] - (int) $disk['freespace']);
             }
 
             $disk['volumetype'] = "-";
@@ -70,7 +75,11 @@ class Disk_report_processor extends Processor
             
             $disk['encrypted'] = $disk['encrypted'] ?? 0;
 
-            $save_list[] = array_replace($fillable, array_intersect_key($disk, $fillable));
+            $row = array_replace($fillable, array_intersect_key($disk, $fillable));
+            // Never let client plist override the authenticated report serial
+            $row['serial_number'] = $this->serial_number;
+            unset($row['id']);
+            $save_list[] = $row;
             
             $this->handle_events($disk);
         }

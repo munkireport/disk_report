@@ -13,6 +13,10 @@ of Volumes with basic info (TotalSize, FreeSpace, MountPoint, VolumeName)
 It also reports SMARTStatus from the underlying Physical Disk(s)
 in case of a AppleRAID or CoreStorage Volume
 
+FreeSpace is immediate free (APFSContainerFree / AvailableCapacity).
+freespace_important is NSURL ImportantUsage (Finder-style available).
+purgeable is important minus immediate free.
+
 Disk sizes are converted to strings with a precision of .5GB
 
 """
@@ -22,9 +26,29 @@ import plistlib
 import os
 import xml
 
+
 # Round to .5GB precision (29 bit)
 def _HalfGB(size):
     return size >> 29 << 29
+
+
+def _VolumeImportantUsageBytes(mountpoint):
+    """Return ImportantUsage bytes via NSURL, or None."""
+    if not mountpoint:
+        return None
+    try:
+        from Foundation import (
+            NSURL,
+            NSURLVolumeAvailableCapacityForImportantUsageKey,
+        )
+        url = NSURL.fileURLWithPath_(mountpoint)
+        ok, important, _err = url.getResourceValue_forKey_error_(
+            None, NSURLVolumeAvailableCapacityForImportantUsageKey, None)
+        if ok and important is not None:
+            return int(important)
+    except Exception:
+        pass
+    return None
 
 def _DictFromDiskutilAPFSList():
     """calls diskutil apfs list.
@@ -80,15 +104,32 @@ def filteredDiskInfo(deviceid):
         except KeyError:  # not all objects have all these attributes
             pass
 
-    # Set sizes to string with .5GB precision. Add filter for machines running > 10.15
-    # as these do not use the "FreeSpace" key but rather need to calculate from container.
+    # Immediate free: APFS container free on modern volumes (volume FreeSpace is
+    # often 0 on the sealed system volume). Matches NSURL AvailableCapacity.
+    if out.get('APFSContainerFree') is not None:
+        free_bytes = out['APFSContainerFree']
+    else:
+        free_bytes = out.get('FreeSpace')
+
+    free_rounded = _HalfGB(free_bytes) if free_bytes is not None else None
+
+    # Set sizes to string with .5GB precision to limit upload churn.
     if out.get('TotalSize'):
         out['TotalSize'] = str(_HalfGB(out['TotalSize']))
 
-    if out.get('APFSContainerFree'):
-        out['FreeSpace'] = str(_HalfGB(out['APFSContainerFree']))
-    else:
-        out['FreeSpace'] = str(_HalfGB(out['FreeSpace']))
+    if free_rounded is not None:
+        out['FreeSpace'] = str(free_rounded)
+
+    # Finder-style available (ImportantUsage). Purgeable from rounded values so
+    # Free + Purgeable == Available after HalfGB.
+    important = _VolumeImportantUsageBytes(out.get('MountPoint'))
+    if important is not None:
+        important_rounded = _HalfGB(important)
+        out['freespace_important'] = str(important_rounded)
+        if free_rounded is not None:
+            out['purgeable'] = str(max(0, important_rounded - free_rounded))
+        else:
+            out['purgeable'] = str(0)
 
     return out
 
